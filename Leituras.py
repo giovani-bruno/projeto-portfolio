@@ -6,7 +6,6 @@ st.set_page_config(page_title='Leituras', layout='wide', page_icon='📚')
 barra_navegacao()
 
 st.title("Leituras")
-st.write("#### 📚 Livros que já li e que estou lendo")
 st.write("""Aqui compartilho os livros que me ajudaram a expandir meu conhecimento na área de dados. 
 A leitura constante é uma das minhas formas favoritas de aprender e crescer profissionalmente.""")
 st.divider()
@@ -32,7 +31,7 @@ adicionar_livro(livros['Data Science'], """O título do livro me enganou um pouc
                 aplicá-los na prática. No entanto, devido à complexidade dos tópicos, não o 
                 recomendaria para iniciantes, mas sim para quem já tem experiência na área e 
                 deseja aprofundar seus conhecimentos.
-                """, frase="Vivemos em mundo cada vez mais imerso em dados.")
+                """, frase="Vivemos em um mundo cada vez mais imerso em dados.")
 
 adicionar_livro(livros['Python Dados'], """Escrito pelo criador da biblioteca pandas, aprendi a importância 
                 de dominar as ferramentas do Python para lidar com dados de forma eficiente. 
@@ -43,7 +42,7 @@ adicionar_livro(livros['Python Dados'], """Escrito pelo criador da biblioteca pa
                 operações complexas de forma simples e rápida. 
                 Além disso, pude entender como utilizar o NumPy para trabalhar com arrays e 
                 operações numéricas, e como essas ferramentas se complementam perfeitamente 
-                no processamento de dados.""", frase="Uma preparação de dados eficiente pode aumentar significativamente a produtividade, permitindo que você passe mais tempo analisando dados e menos tempo preparando-o para análise.")
+                no processamento de dados.""", frase="Uma preparação de dados eficiente pode aumentar significativamente a produtividade, permitindo que você passe mais tempo analisando dados e menos tempo preparando-os para análise.")
 
 adicionar_livro(livros['Storytelling'], '''
                 Aprendi que a verdadeira essência de uma boa visualização de dados

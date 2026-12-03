@@ -132,7 +132,7 @@ tecnologias = {
         "link_doc": "https://groq.com/",
         "logo": "imagens/logos/groq.png"
     },
-    "Llama Index": {
+    "LlamaIndex": {
         "link_doc": "https://docs.llamaindex.ai/en/stable/",
         "logo": "imagens/logos/llama_index.png"
     },
@@ -140,7 +140,7 @@ tecnologias = {
         "link_doc": "https://huggingface.co/",
         "logo": "imagens/logos/hugging_face.png"
     },
-    "Tensor Flow": {
+    "TensorFlow": {
         "link_doc": "https://www.tensorflow.org/?hl=pt-br",
         "logo": "imagens/logos/tensor_flow.png"
     },
@@ -148,7 +148,7 @@ tecnologias = {
         "link_doc": "https://keras.io/",
         "logo": "imagens/logos/keras.png"
     },
-    "Beautiful Soup": {
+    "BeautifulSoup": {
         "link_doc": "https://beautiful-soup-4.readthedocs.io/en/latest/",
         "logo": "imagens/logos/beautiful_soup.png"
     },
@@ -167,6 +167,18 @@ tecnologias = {
     "Agno": {
         "link_doc": "https://www.agno.com/",
         "logo": "imagens/logos/agno.png"
+    },
+    "GitHub": {
+        "link_doc": "https://github.com/",
+        "logo": "imagens/logos/github.png"
+    },
+    "Docker": {
+        "link_doc": "https://docs.docker.com/",
+        "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+    },
+    "Linux": {
+        "link_doc": "https://www.linux.org/",
+        "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
     }
 }
 
@@ -196,14 +208,35 @@ livros = {
     }
 }
 
+@st.cache_data
+def carregar_imagem_base64(caminho):
+    with open(caminho, "rb") as img_file:
+        return base64.b64encode(img_file.read()).decode()
+
+def resolver_src_imagem(caminho_ou_url):
+    if caminho_ou_url.startswith(("http://", "https://")):
+        return caminho_ou_url
+    return f"data:image/png;base64,{carregar_imagem_base64(caminho_ou_url)}"
+
+@st.cache_data
+def gerar_miniatura_pdf(caminho_pdf):
+    with open(caminho_pdf, "rb") as pdf_file:
+        pdf_bytes = pdf_file.read()
+    with pymupdf(stream=pdf_bytes, filetype="pdf") as certificado_pdf:
+        primeira_pagina = certificado_pdf.load_page(0)
+        pix = primeira_pagina.get_pixmap()
+        img = Image.open(BytesIO(pix.tobytes("png"))).resize((792, 612))
+        buffer = BytesIO()
+        img.save(buffer, format="PNG")
+        return buffer.getvalue()
+
 def carrossel_habilidades(tecnologias, habilidades):
     def gerar_slide(h):
-        with open(tecnologias[h]['logo'], "rb") as img_file:
-            img_base64 = base64.b64encode(img_file.read()).decode()
+        img_src = resolver_src_imagem(tecnologias[h]['logo'])
         return f'''
         <div class="slide">
             <a href="{tecnologias[h]['link_doc']}" target="_blank">
-                <img src="data:image/png;base64,{img_base64}" alt="{h}" title="{h}" />
+                <img src="{img_src}" alt="{h}" title="{h}" />
             </a>
         </div>
         '''
@@ -351,12 +384,11 @@ def carrossel_habilidades(tecnologias, habilidades):
 def grid_habilidades(tecnologias, habilidades):
     cols = st.columns(4)
     for i, h in enumerate(habilidades):
-        with open(tecnologias[h]['logo'], "rb") as img_file:
-            img_base64 = base64.b64encode(img_file.read()).decode()
+        img_src = resolver_src_imagem(tecnologias[h]['logo'])
         cols[i % 4].markdown(
             f"""<div style='text-align: center; margin-bottom: 70px;'>
                 <a href="{tecnologias[h]['link_doc']}" target="_blank">
-                    <img src="data:image/png;base64,{img_base64}" alt="{h}" title="{h}" style="height:50px;"><br>
+                    <img src="{img_src}" alt="{h}" title="{h}" style="height:50px;"><br>
                 </a>
             </div>""",
             unsafe_allow_html=True
@@ -379,28 +411,16 @@ def fix_iframe_carrosel():
     """)
 
 def adicionar_tecnologia(tecnologia, descricao, largura_img, coluna):
+    img_src = resolver_src_imagem(tecnologia['logo'])
     coluna.html(
         f"""<a href="{tecnologia['link_doc']}" target="_blank">
-        <img src="data:image/png;base64,{base64.b64encode(open(tecnologia['logo'], "rb").read()).decode()}" width="{largura_img}">
+        <img src="{img_src}" width="{largura_img}">
         </a>""")
     coluna.write(descricao)
     coluna.write("")
 
 
-def adicionar_certificado(certificado, feedback, instituicao, 
-                          duracao, data_inicio, data_conclusao, link, coluna, key, nome_alt=None, destaque=False):
-    assert certificado + '.pdf' in listdir("certificados"), f"Certificado não registrado."
-
-    @st.dialog(f"{certificado if not nome_alt else nome_alt} - {instituicao}", width='large')
-    def verificar_certificado(): 
-        col1, col2, col3 = st.columns([0.5, 1, 1])
-        col1.write(f" ⏱ {duracao}")
-        col2.write(f"Iniciado em: {data_inicio}")
-        col3.write(f"Concluído em: {data_conclusao}")
-        st.write(feedback)
-        pdf_viewer(f"certificados/{certificado}.pdf", resolution_boost=1.5)
-        st.write(f"Verifique em: {link}")
-
+def estilos_cards():
     st.html("""
         <style>
             .stButton > button {
@@ -418,17 +438,28 @@ def adicionar_certificado(certificado, feedback, instituicao,
             }
         </style>
     """)
+
+
+def adicionar_certificado(certificado, feedback, instituicao, 
+                          duracao, data_inicio, data_conclusao, link, coluna, key, nome_alt=None, destaque=False):
+    assert certificado + '.pdf' in listdir("certificados"), f"Certificado não registrado."
+
+    @st.dialog(f"{certificado if not nome_alt else nome_alt} - {instituicao}", width='large')
+    def verificar_certificado(): 
+        col1, col2, col3 = st.columns([0.5, 1, 1])
+        col1.write(f" ⏱ {duracao}")
+        col2.write(f"Iniciado em: {data_inicio}")
+        col3.write(f"Concluído em: {data_conclusao}")
+        st.write(feedback)
+        pdf_viewer(f"certificados/{certificado}.pdf", resolution_boost=1.5)
+        st.write(f"Verifique em: {link}")
         
     with coluna.container(key=key):
         titulo = certificado if not nome_alt else nome_alt
         st.markdown(f'<div class="certificado-titulo">{titulo}</div>', unsafe_allow_html=True)
         
-        with open(f"certificados/{certificado}.pdf", "rb") as pdf_file:
-            pdf_bytes = pdf_file.read()
-        certificado_pdf = pymupdf(stream=pdf_bytes, filetype="pdf")
-        primeira_pagina = certificado_pdf.load_page(0)
-        pix = primeira_pagina.get_pixmap()
-        st.image(Image.open(BytesIO(pix.tobytes("png"))).resize((792, 612)))
+        miniatura = gerar_miniatura_pdf(f"certificados/{certificado}.pdf")
+        st.image(miniatura)
         
         if st.button("Saiba mais", key=certificado):
             verificar_certificado()
@@ -524,20 +555,6 @@ def adicionar_projeto(projeto, coluna, key):
     assert projeto + '.png' in listdir("imagens/projetos"), f"Imagem '{projeto}.png' não existe em imagens/projetos"
     assert projeto + '.py' in listdir("projetos"), f"O arquivo '{projeto}.py' para a página do projeto não existe."
 
-    st.html("""
-        <style>
-        .stButton > button {
-            display: block;
-            margin: 0 auto;
-        }
-            
-        .stElementContainer {
-                display: flex;
-                width: 100%;
-        }
-        </style>
-    """)
-
     with coluna.container(key=key):
         st.image(f"imagens/projetos/{projeto}.png")
         if st.button("Ver Projeto", key=projeto):
@@ -550,14 +567,15 @@ def botao_voltar():
 def adicionar_video(video_projeto):
     assert video_projeto in listdir("projetos/videos-imagens"), f"O video '{video_projeto}' não existe em projetos/videos-imagens"
 
-    video = open(f"projetos/videos-imagens/{video_projeto}", "rb")
-    video_bytes = video.read()
+    with open(f"projetos/videos-imagens/{video_projeto}", "rb") as video:
+        video_bytes = video.read()
     st.video(video_bytes, muted=True)
 
 def acessar_repositorio(link):
+    img_base64 = carregar_imagem_base64("imagens/acessar_repositorio.png")
     st.html(
     f"""<a href="{link}" target="_blank">
-    <img src="data:image/png;base64,{base64.b64encode(open("imagens/acessar_repositorio.png", "rb").read()).decode()}" width="200">
+    <img src="data:image/png;base64,{img_base64}" width="200">
     </a>""")
 
 css_formulario = """
@@ -632,6 +650,24 @@ css_formulario = """
 
         .form-row input:first-child {
             margin-right: 4%;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-row input {
+                width: 100%;
+            }
+
+            .form-row input:first-child {
+                margin-right: 0;
+            }
+
+            .contact-form button {
+                width: 100%;
+            }
         }
     </style>
     """

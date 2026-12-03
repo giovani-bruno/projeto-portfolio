@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import adicionar_certificado, destacar_borda
+from utils import adicionar_certificado, destacar_borda, estilos_cards
 from main import barra_navegacao
 
 st.set_page_config(page_title="Certificados", layout='wide', page_icon='📃')
@@ -11,7 +11,42 @@ st.html("<hr style=' width: auto; max-width: 100%; position: relative; border: n
             
 certificados = [
     {
-        "certificado": "Fundamentos do Vibe Design",
+        "certificado": "Git e GitHub - Controle de Versão e Colaboração",
+        "feedback": """Neste curso, aprofundei meu domínio em controle de versão com Git e colaboração em projetos no GitHub, 
+        utilizando tanto o terminal quanto o VS Code. Aprendi a trabalhar com branches, resolver conflitos, colaborar em equipe 
+        por meio de Pull Requests e estruturar um perfil profissional personalizado no GitHub.""",
+        "instituicao": "Asimov Academy",
+        "duracao": "9h",
+        "data_inicio": "12/10/2026",
+        "data_conclusao": "15/10/2026",
+        "link": "https://hub.asimov.academy/validar-certificado/fc7a7442-185b-48c4-a799-3696644afcc7/",
+    },
+    {
+        "certificado": "Linux na Prática - S.O. mais Utilizado no Mercado",
+        "feedback": """Neste curso prático, aprendi os fundamentos do sistema operacional Linux e o uso de máquinas virtuais, 
+        dominando o Shell e comandos intermediários no terminal. Também configurei ambientes Python no Linux e trabalhei com 
+        gerenciamento e compartilhamento de arquivos, fortalecendo minha autonomia em ambientes de desenvolvimento e produção.""",
+        "instituicao": "Asimov Academy",
+        "duracao": "10h",
+        "data_inicio": "05/10/2026",
+        "data_conclusao": "09/10/2026",
+        "link": "https://hub.asimov.academy/validar-certificado/bc7660e1-49f2-4215-8332-f701b3faed14/",
+        "nome_alt": "Linux na Prática: S.O. mais Utilizado no Mercado",
+    },
+    {
+        "certificado": "Docker do Zero -  como usar e criar containers rodando Python",
+        "feedback": """Ao concluir este curso, compreendi a diferença entre máquinas virtuais e containers e aprendi a criar, 
+        gerenciar e empacotar aplicações Python com Docker. O conteúdo cobriu desde os fundamentos até a publicação de imagens 
+        no Docker Hub, permitindo construir ambientes reprodutíveis e prontos para deploy.""",
+        "instituicao": "Asimov Academy",
+        "duracao": "12h",
+        "data_inicio": "26/05/2026",
+        "data_conclusao": "02/10/2026",
+        "link": "https://hub.asimov.academy/validar-certificado/5dacc5ea-ecd7-4e90-a516-7ab7dca89322/",
+        "nome_alt": "Docker do Zero: como usar e criar containers rodando Python",
+    },
+    {
+        "certificado": "O Método para Criar Designs Absurdos com IA",
         "feedback": """Curso focado na aplicação de inteligência artificial no desenvolvimento de software, explorando como utilizar ferramentas de 
         IA para acelerar a escrita, revisão e otimização de código. Ao longo do curso, foram abordadas práticas para integrar IA no fluxo de desenvolvimento, 
         aumentando a produtividade e a eficiência na criação de soluções.""",
@@ -180,7 +215,7 @@ certificados = [
         "certificado": "Python Project for Data Science",
         "feedback": """Este curso prático reforçou minhas habilidades em manipulação e análise de dados utilizando Python.
                       Desenvolvi um projeto aplicando técnicas como extração de dados, web scraping, limpeza, visualização e 
-                      criação de dashboards interativos. Utilizei bibliotecas como Pandas, Beautiful Soup e Plotly para transformar 
+                      criação de dashboards interativos. Utilizei bibliotecas como Pandas, BeautifulSoup e Plotly para transformar 
                       dados brutos em insights visuais. O curso consolidou meu conhecimento em programação para ciência de dados, 
                       permitindo-me construir soluções eficientes e baseadas em dados.""",
         "instituicao": "IBM",
@@ -247,7 +282,7 @@ certificados = [
         "duracao": "8h",
         "data_inicio": "22/01/2025",
         "data_conclusao": "29/01/2025",
-        "link": "https://www.udemy.com/certificate/UC-386dc837-6abf-474d-bb19-badec744ea3e/",
+        "link": "https://www.udemy.com/certificate/UC-7a43ee70-cc23-482e-9352-61d3ec16e1a2/",
         "nome_alt": "Dashboards with Plotly & Dash"
     },
     {
@@ -338,6 +373,8 @@ certificados = [
     }
 ]
 
+estilos_cards()
+estilos_padrao = []
 colunas = st.columns(3)
 for i, cert in enumerate(certificados):
     coluna = colunas[i % 3]
@@ -357,12 +394,16 @@ for i, cert in enumerate(certificados):
     if cert.get("destaque"):
         destacar_borda(i)
     else:
-        st.html(f"""
-            <style>               
-                .st-key-{i} {{
-                    border: 1px solid rgba(250, 250, 250, 0.2);
-                    border-radius: 0.75rem;
-                    padding: 1rem;
-                }}
-            </style>
-        """)
+        estilos_padrao.append(f".st-key-{i}")
+
+if estilos_padrao:
+    seletores = ", ".join(estilos_padrao)
+    st.html(f"""
+        <style>
+            {seletores} {{
+                border: 1px solid rgba(250, 250, 250, 0.2);
+                border-radius: 0.75rem;
+                padding: 1rem;
+            }}
+        </style>
+    """)

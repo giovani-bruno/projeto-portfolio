@@ -11,7 +11,7 @@ def main():
         ]
 
     for pagina in listdir("projetos"):
-        if pagina == "videos-imagens":
+        if not pagina.endswith(".py"):
             continue
         paginas.append(st.Page(f"projetos/{pagina}"))
     

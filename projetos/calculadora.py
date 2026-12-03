@@ -29,7 +29,7 @@ adicionar_tecnologia(tecnologias['Python'], "Linguagem de programação usada pa
 adicionar_tecnologia(tecnologias['Kivy'], "Biblioteca do Python usada para criar a janela da calculadora.", 
                      150, col2)
 
-adicionar_tecnologia(tecnologias['Figma'], "Ferramenta utilizada para para criar o layout da calculadora.", 
+adicionar_tecnologia(tecnologias['Figma'], "Ferramenta utilizada para criar o layout da calculadora.", 
                      150, col3)
 
 st.divider()

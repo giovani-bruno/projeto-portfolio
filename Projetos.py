@@ -1,6 +1,6 @@
 import streamlit as st
 from main import barra_navegacao
-from utils import adicionar_projeto, destacar_borda
+from utils import adicionar_projeto, destacar_borda, estilos_cards
 
 st.set_page_config(page_title='Projetos', layout='wide', page_icon='💻')
 barra_navegacao()
@@ -30,6 +30,8 @@ projetos = [
         {"projeto": "portfolio"}
 ]
 
+estilos_cards()
+estilos_padrao = []
 colunas = st.columns(3)
 for i, projeto in enumerate(projetos):
     coluna = colunas[i % 3]
@@ -38,12 +40,16 @@ for i, projeto in enumerate(projetos):
     if projeto.get("destaque"):
         destacar_borda(i)
     else:
-        st.html(f"""
-            <style>   
-                .st-key-{i} {{
-                    border: 1px solid rgba(250, 250, 250, 0.2);
-                    border-radius: 0.75rem;
-                    padding: 1rem;
-                }}
-            </style>
-        """)
+        estilos_padrao.append(f".st-key-{i}")
+
+if estilos_padrao:
+    seletores = ", ".join(estilos_padrao)
+    st.html(f"""
+        <style>
+            {seletores} {{
+                border: 1px solid rgba(250, 250, 250, 0.2);
+                border-radius: 0.75rem;
+                padding: 1rem;
+            }}
+        </style>
+    """)

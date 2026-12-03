@@ -21,7 +21,7 @@ st.write("""Este projeto foi inteiramente desenvolvido por mim,
          desde a concepção da ideia até a implementação final.
          Esse é um trabalho que reflete exclusivamente minha criatividade e habilidades técnicas.""")
 
-st.write("Eu palestrei na minha faculdade para alguns alunos sobre esse projeto, onde apresento o problema, a solução, e a implementaçao passo a passo.")
+st.write("Eu palestrei na minha faculdade para alguns alunos sobre esse projeto, onde apresento o problema, a solução, e a implementação passo a passo.")
 
 acessar_repositorio("https://github.com/giovani-bruno/prever_doenca_cardiaca")
 

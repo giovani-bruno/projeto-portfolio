@@ -1,6 +1,5 @@
 import streamlit as st
 from main import barra_navegacao
-from time import sleep
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
 from llama_index.llms.groq import Groq
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -12,13 +11,10 @@ import os
 st.set_page_config(page_title="Stark", layout="wide", page_icon="🤖")
 barra_navegacao()
 
-embed_model = HuggingFaceEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2", device="cpu")
-
-GROQ_API_KEY = st.secrets['API']['API_GROQ']
-llm = Groq(model="llama-3.3-70b-versatile", api_key=GROQ_API_KEY)
-
 @st.cache_resource(show_spinner="Stark está acordando...")
-def carregar_index():
+def carregar_recursos():
+    embed_model = HuggingFaceEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2", device="cpu")
+    llm = Groq(model="llama-3.3-70b-versatile", api_key=st.secrets['API']['API_GROQ'])
     conteudo_stark = st.secrets['stark']['conteudo']
     
     with TemporaryDirectory() as temp_dir:
@@ -29,12 +25,8 @@ def carregar_index():
         documentos = SimpleDirectoryReader(temp_dir).load_data()
         index = VectorStoreIndex.from_documents(documentos, embed_model=embed_model)
         
-    return index
+    return index, llm
 
-def response_generator(pergunta):
-    resposta = chat_engine.chat(pergunta).response
-    return resposta
-    
 if "chat_store" not in st.session_state:
     st.session_state.chat_store = SimpleChatStore()
 
@@ -44,7 +36,7 @@ if "chat_memory" not in st.session_state:
         token_limit=3000
     )
 
-index = carregar_index()
+index, llm = carregar_recursos()
 chat_engine = index.as_chat_engine(
     llm=llm,
     chat_mode="condense_plus_context",
@@ -77,20 +69,9 @@ try:
             st.markdown(pergunta)
 
         with st.chat_message("assistant"):
-            placeholder = st.empty()
-            resposta_completa = response_generator(pergunta)
-            
-            palavras = resposta_completa.split()
-            texto_atual = ""
-            for palavra in palavras:
-                texto_atual += palavra + " "
-                placeholder.empty()
-                placeholder.markdown(texto_atual)
-                sleep(0.05)
+            streaming_response = chat_engine.stream_chat(pergunta)
+            resposta_completa = st.write_stream(streaming_response.response_gen)
             
         st.session_state.mensagens.append({"role": "assistant", "content": resposta_completa})
-        
-        st.rerun()
-except Exception as e:
+except Exception:
     st.error("Desculpe, houve um erro ao gerar a resposta. Tente novamente mais tarde ou contate o Giovani.")
-    st.error(e)

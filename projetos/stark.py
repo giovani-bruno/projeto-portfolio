@@ -47,7 +47,7 @@ adicionar_tecnologia(tecnologias['Python'], "Linguagem de programação principa
 adicionar_tecnologia(tecnologias['Groq'], "Serviço de API que oferece modelos LLM como o Llama 3.3 70B Versatile usado para criar o Stark.", 
                      150, col2)
 
-adicionar_tecnologia(tecnologias['Llama Index'], """Framework que gerencia todo o processo de indexação do documento markdown sobre mim e a consulta 
+adicionar_tecnologia(tecnologias['LlamaIndex'], """Framework que gerencia todo o processo de indexação do documento markdown sobre mim e a consulta 
                      dessas informações quando perguntas são feitas. Ele funciona como a ponte entre minhas informações e o modelo de linguagem da Groq.""",
                      200, col1)
 

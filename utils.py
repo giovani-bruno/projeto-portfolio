@@ -1,6 +1,5 @@
 import streamlit as st
 from streamlit_pdf_viewer import pdf_viewer
-import streamlit.components.v1 as components
 import base64
 from os import listdir
 from fitz import open as pymupdf
@@ -296,7 +295,7 @@ def carrossel_habilidades(tecnologias, habilidades):
         
         body {{
             width: 100%;
-            height: 200px;
+            height: 160px;
             overflow: hidden;
             background: transparent;
         }}
@@ -419,7 +418,7 @@ def carrossel_habilidades(tecnologias, habilidades):
     </html>
     """
     
-    components.html(html_code, height=160, scrolling=False)
+    st.iframe(html_code, height=160)
 
 def grid_habilidades(tecnologias, habilidades):
     cols = st.columns(4)

@@ -30,7 +30,7 @@ with col1:
     )
 with col2:
     st.write("""
-        Sou estudante de Ciência da Computação na UNAMA, apaixonado por dados, programação e inteligência artificial — principalmente 
+        Sou bacharel em Ciência da Computação pela UNAMA, apaixonado por dados, programação e inteligência artificial — principalmente 
         por transformar essas ferramentas em soluções práticas para problemas reais.
 
         Atualmente, sou estagiário no **Ministério Público do Pará (MPPA)**, onde tive a oportunidade de me destacar desenvolvendo 
@@ -59,19 +59,19 @@ col1, col2 = st.columns([0.2, 1])
 col1.image("imagens/logos/unama.png", width=150)
 col2.subheader("UNAMA - Universidade da Amazônia")
 col2.write("Bacharelado, Ciência da Computação (2023 - 2026)")
-col2.write("Atualmente no 8° semestre.")
+col2.write("Concluído.")
 st.divider()
 
 st.subheader("⚒️ Habilidades")
 
 habilidades = [
-    "Python", "Power BI", "Excel", "SQL", "SQLAlchemy",
+    "Python", "Power BI", "Excel", "SQL", "PostgreSQL", "SQLite", "SQLAlchemy",
     "AWS", "Docker", "Linux", "Git", "GitHub",
-    "Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Dash",
-    "Streamlit", "Scikit-learn", "TensorFlow", "Keras",
+    "Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Altair", "Dash",
+    "Streamlit", "FastAPI", "Pydantic", "Scikit-learn", "TensorFlow", "Keras",
     "Scipy", "statsmodels", "Selenium", "BeautifulSoup",
     "N8N", "CrewAI", "Hugging Face", "LangChain",
-    "Agno", "LlamaIndex", "Groq"
+    "Agno", "LlamaIndex", "Groq", "Gemini"
 ]
 
 fix_iframe_carrosel()

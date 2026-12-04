@@ -21,7 +21,7 @@ st.write('''A técnica principal que faz o Stark funcionar é o RAG (Retrieval A
          de linguagem geralmente apresentam quando não têm acesso a informações específicas.''')
 
 st.write("""Para o processamento de linguagem natural, utilizo o [Groq](https://groq.com/) como provedor do modelo de linguagem. 
-         O Stark roda com o modelo Llama 3.3 70B Versatile, um dos mais avançados disponíveis atualmente. Este modelo processa as 
+         O Stark roda com o modelo GPT OSS 120B (`openai/gpt-oss-120b`), combinando alta qualidade de resposta com baixíssima latência. Este modelo processa as 
          perguntas e gera respostas naturais, conectado via API para trabalhar com o contexto fornecido pelo RAG.""")
          
 st.write("""Finalmente, o [HuggingFace Embeddings](https://huggingface.co/) é responsável por transformar texto em representações matemáticas (vetores). 
@@ -44,7 +44,7 @@ col1, col2 = st.columns(2)
 adicionar_tecnologia(tecnologias['Python'], "Linguagem de programação principal utilizada.", 
                      200, col1)
 
-adicionar_tecnologia(tecnologias['Groq'], "Serviço de API que oferece modelos LLM como o Llama 3.3 70B Versatile usado para criar o Stark.", 
+adicionar_tecnologia(tecnologias['Groq'], "Serviço de API que oferece modelos LLM de alta velocidade, como o GPT OSS 120B usado para criar o Stark.", 
                      150, col2)
 
 adicionar_tecnologia(tecnologias['LlamaIndex'], """Framework que gerencia todo o processo de indexação do documento markdown sobre mim e a consulta 

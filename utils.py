@@ -179,6 +179,46 @@ tecnologias = {
     "Linux": {
         "link_doc": "https://www.linux.org/",
         "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
+    },
+    "CustomTkinter": {
+        "link_doc": "https://customtkinter.tomschimansky.com/",
+        "logo": "imagens/logos/customtkinter.png"
+    },
+    "python-docx": {
+        "link_doc": "https://python-docx.readthedocs.io/",
+        "logo": "imagens/logos/python_docx.png"
+    },
+    "pywin32": {
+        "link_doc": "https://github.com/mhammond/pywin32",
+        "logo": "imagens/logos/pywin32.png"
+    },
+    "PyInstaller": {
+        "link_doc": "https://pyinstaller.org/",
+        "logo": "imagens/logos/pyinstaller.png"
+    },
+    "Gemini": {
+        "link_doc": "https://ai.google.dev/",
+        "logo": "imagens/logos/gemini.png"
+    },
+    "FastAPI": {
+        "link_doc": "https://fastapi.tiangolo.com/",
+        "logo": "imagens/logos/fastapi.png"
+    },
+    "SQLite": {
+        "link_doc": "https://www.sqlite.org/",
+        "logo": "imagens/logos/sqlite.png"
+    },
+    "PostgreSQL": {
+        "link_doc": "https://www.postgresql.org/docs/",
+        "logo": "imagens/logos/postgresql.png"
+    },
+    "Altair": {
+        "link_doc": "https://altair-viz.github.io/",
+        "logo": "imagens/logos/altair.png"
+    },
+    "Pydantic": {
+        "link_doc": "https://docs.pydantic.dev/",
+        "logo": "imagens/logos/pydantic.png"
     }
 }
 

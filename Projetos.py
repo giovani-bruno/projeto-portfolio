@@ -13,6 +13,11 @@ Aqui estão os principais projetos que desenvolvi. Cada projeto reflete meu apre
 st.html("<hr style=' width: auto; max-width: 100%; position: relative; border: none; border-top: 1px solid #3D4044; margin: 1rem 0;'>")
 
 projetos = [
+        {"projeto": "central_gestao_caotec", "destaque": True},
+        {"projeto": "cadastro_pessoas"},
+        {"projeto": "gerador_despachos"},
+        {"projeto": "automacao_atec"},
+        {"projeto": "gerenciador_caotec"},
         {"projeto": "stark", "destaque": True},
         {"projeto": "prevendo_doenca_cardiaca"},
         {"projeto": "ml_do_zero"},

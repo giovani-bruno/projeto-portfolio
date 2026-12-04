@@ -3,11 +3,11 @@ from os import listdir
 
 def main():
     paginas = [
-        st.Page("Sobre.py", title="👨‍💻 Sobre mim"),
-        st.Page("Certificados.py", title="📃 Certificados"), 
-        st.Page("Leituras.py", title="📚 Leituras"),
-        st.Page("Projetos.py", title="💻 Projetos"),
-        st.Page("Stark.py", title="🤖 Stark")
+        st.Page("Sobre.py", title="Sobre mim", icon=":material/person:"),
+        st.Page("Certificados.py", title="Certificados", icon=":material/workspace_premium:"),
+        st.Page("Leituras.py", title="Leituras", icon=":material/menu_book:"),
+        st.Page("Projetos.py", title="Projetos", icon=":material/code:"),
+        st.Page("Stark.py", title="Stark", icon=":material/smart_toy:")
         ]
 
     for pagina in listdir("projetos"):

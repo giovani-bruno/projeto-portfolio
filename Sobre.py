@@ -1,6 +1,7 @@
+import re
 import streamlit as st
 from main import barra_navegacao
-from utils import tecnologias, carrossel_habilidades, grid_habilidades, fix_iframe_carrosel, css_formulario, carregar_imagem_base64
+from utils import tecnologias, carrossel_habilidades, grid_habilidades, fix_iframe_carrosel, enviar_email_contato, carregar_imagem_base64
 
 st.set_page_config(page_title="Sobre", layout='wide')
 barra_navegacao()
@@ -83,18 +84,36 @@ if st.toggle("Exibir tudo"):
 st.divider()
 
 st.subheader("📨 Entre em contato")
+st.caption(
+    "🔒 Envio seguro e privado — passe o mouse no ícone ao lado para saber como funciona.",
+    help=(
+        "Sua mensagem é transmitida de forma criptografada (SSL/TLS) diretamente do servidor "
+        "do portfólio para o meu e-mail pessoal via SMTP do Gmail, sem intermediários ou serviços "
+        "de terceiros. Seus dados não são armazenados em nenhum banco de dados, não são compartilhados "
+        "e são utilizados exclusivamente para responder ao seu contato."
+    ),
+)
 
-st.html(f"""
-    {css_formulario}
-    <form class="contact-form" action="https://formsubmit.co/{st.secrets['form_submit_code']}" method="POST">
-        <div class="form-row">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="name" placeholder="Seu nome" required>
-            <input type="email" name="email" placeholder="Seu email" required>
-        </div>
-        <textarea name="message" placeholder="Sua mensagem aqui" required></textarea>
-        <div class="button-container">
-            <button type="submit">Enviar</button>
-        </div>
-    </form>
-""")
+with st.form("form_contato", clear_on_submit=True):
+    col_nome, col_email = st.columns(2)
+    with col_nome:
+        nome = st.text_input("Seu nome", placeholder="Digite seu nome")
+    with col_email:
+        email = st.text_input("Seu e-mail", placeholder="seuemail@exemplo.com")
+    mensagem = st.text_area("Sua mensagem", placeholder="Escreva sua mensagem aqui...", height=140)
+    enviado = st.form_submit_button("Enviar mensagem", type="primary", icon="📨")
+
+if enviado:
+    if not nome.strip() or not email.strip() or not mensagem.strip():
+        st.warning("Por favor, preencha nome, e-mail e mensagem antes de enviar.")
+    elif not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email.strip()):
+        st.warning("Por favor, informe um endereço de e-mail válido.")
+    else:
+        try:
+            with st.spinner("Enviando mensagem..."):
+                enviar_email_contato(nome, email, mensagem)
+            st.success("Mensagem enviada com sucesso! Em breve entrarei em contato.")
+        except KeyError:
+            st.error("O envio de e-mails ainda não foi configurado nos Secrets do aplicativo.")
+        except Exception:
+            st.error("Não foi possível enviar a mensagem no momento. Tente novamente mais tarde ou entre em contato pelo LinkedIn.")

@@ -1,6 +1,10 @@
 import streamlit as st
 from streamlit_pdf_viewer import pdf_viewer
 import base64
+import html
+import re
+import smtplib
+from email.message import EmailMessage
 from os import listdir
 from fitz import open as pymupdf
 from PIL import Image
@@ -617,96 +621,53 @@ def acessar_repositorio(link):
     <img src="data:image/png;base64,{img_base64}" width="200">
     </a>""")
 
-css_formulario = """
-    <style>
-        .contact-form {
-            background-color: #262730;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            margin: 0 auto;
-        }
+def enviar_email_contato(nome: str, email_remetente: str, mensagem: str) -> None:
+    email_cfg = st.secrets["email"]
+    remetente = str(email_cfg["remetente"]).strip()
+    senha_app = str(email_cfg["senha_app"]).replace(" ", "").strip()
+    destinatario = str(email_cfg.get("destinatario", remetente)).strip()
 
-        .contact-form input, .contact-form textarea {
-            background-color: #f9f9f9;
-            color: #000;
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-        
-        .button-container {
-            display: flex;
-            justify-content: center;
-        }
+    nome_limpo = re.sub(r"[\r\n]+", " ", nome.strip())
+    email_limpo = re.sub(r"[\r\n]+", "", email_remetente.strip())
+    mensagem_limpa = mensagem.strip()
 
-        .contact-form button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 400;
-            padding: 0.25rem 0.75rem;
-            border-radius: 0.5rem;
-            min-height: 2.5rem;
-            width: 20%;
-            cursor: pointer;
-            user-select: none;
-            background-color: rgb(19, 23, 32);
-            border: 1px solid rgba(250, 250, 250, 0.2);
-            color: white;
-            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-        }
+    msg = EmailMessage()
+    msg["Subject"] = f"Contato pelo Portfólio — {nome_limpo}"
+    msg["From"] = f"Portfólio Giovani <{remetente}>"
+    msg["To"] = destinatario
+    msg["Reply-To"] = email_limpo
 
-        .contact-form button:hover {
-            border-color: #FF4B4B;
-            color: #FF4B4B;
-        }
+    msg.set_content(
+        f"Nova mensagem enviada pelo formulário do portfólio:\n\n"
+        f"Nome: {nome_limpo}\n"
+        f"E-mail: {email_limpo}\n\n"
+        f"Mensagem:\n{mensagem_limpa}\n"
+    )
+    msg.add_alternative(
+        f"""
+        <html>
+            <body style="font-family: Arial, sans-serif; color: #222;">
+                <h3 style="color: #1f325c;">Nova mensagem pelo Portfólio</h3>
+                <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; width: 120px;">Nome</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{html.escape(nome_limpo)}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">E-mail</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{html.escape(email_limpo)}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; vertical-align: top;">Mensagem</td>
+                        <td style="padding: 8px; border: 1px solid #ddd; white-space: pre-wrap;">{html.escape(mensagem_limpa)}</td>
+                    </tr>
+                </table>
+            </body>
+        </html>
+        """,
+        subtype="html",
+    )
 
-        .contact-form button:active {
-            background-color: #FF4B4B;
-            color: #f9f9f9;
-            transform: scale(0.98);
-        }
-
-        .contact-form input:focus, .contact-form textarea:focus {
-            border-color: #4CAF50;
-            color: #000000;
-        }
-
-        .form-row {
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .form-row input {
-            width: 48%;
-        }
-
-        .form-row input:first-child {
-            margin-right: 4%;
-        }
-
-        @media (max-width: 768px) {
-            .form-row {
-                flex-direction: column;
-            }
-
-            .form-row input {
-                width: 100%;
-            }
-
-            .form-row input:first-child {
-                margin-right: 0;
-            }
-
-            .contact-form button {
-                width: 100%;
-            }
-        }
-    </style>
-    """
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as servidor:
+        servidor.login(remetente, senha_app)
+        servidor.send_message(msg)

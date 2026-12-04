@@ -14,7 +14,7 @@ barra_navegacao()
 @st.cache_resource(show_spinner="Stark está acordando...")
 def carregar_recursos():
     embed_model = HuggingFaceEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2", device="cpu")
-    llm = Groq(model="llama-3.3-70b-versatile", api_key=st.secrets['API']['API_GROQ'])
+    llm = Groq(model="openai/gpt-oss-120b", api_key=st.secrets['API']['API_GROQ'])
     conteudo_stark = st.secrets['stark']['conteudo']
     
     with TemporaryDirectory() as temp_dir:
